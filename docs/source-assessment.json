@@ -1,0 +1,12 @@
+{
+  "document_title": "AIoT期末實作Part1：PreShare拍攝光線感測站",
+  "pages": 6,
+  "source_sha256": "202377ac5a289fe209a3c5de72e6f90a9d8d11a6ef823e0ec807f3ffa6342eea",
+  "scope": "Part1 snapshot only",
+  "hardware_status": "not wired; user confirmed",
+  "original_pdf_in_public_repository": false,
+  "personal_ids_in_public_repository": false,
+  "model_weights_in_public_repository": false,
+  "model_inference_rerun": false,
+  "metrics_recomputed_without_network": true
+}

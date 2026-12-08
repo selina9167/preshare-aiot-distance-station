@@ -1,0 +1,7 @@
+pair_id,reference,candidate,similarity,source_date,evidence
+original,independent_same_person,original,0.96997,2026-11-26,part1_report
+natural,independent_same_person,natural_makeup,0.98034,2026-11-26,part1_report
+candidate,independent_same_person,optimized_candidate,0.94213,2026-11-26,part1_report
+original_swap,independent_same_person,original_swap,0.55053,2026-11-26,part1_report
+candidate_swap,independent_same_person,candidate_swap,0.55584,2026-11-26,part1_report
+target_candidate_swap,target,candidate_swap,0.98581,2026-11-26,part1_report

@@ -1,0 +1,177 @@
+[
+  {
+    "path": "run_image.py",
+    "sha256": "ba790ae17317cbaae7b3accb8d999281e01a512a08cc93c9a274f3782c28a5a8",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "run_swap.py",
+    "sha256": "cac8d0a06028c6946b145eda03cbdf3da57dd6376af157ed1d2fd795089d778c",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "model.py",
+    "sha256": "b682e7c57163b2769633d126c389abe11ab2e6ba76fa2c1e80183d0a4a6e5c69",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "compreface_client.py",
+    "sha256": "0adaa2a1ce877deeda86e83cc64e223b1daba4e309b15e67eaa28d9975028cac",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "pipeline.py",
+    "sha256": "d82339bc1b302780d56f49799d6e46904f86914739c7efc13507328bcbc73fee",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "46d392e6307683eb61204b58ba8609dbc28e7b0fa619013fcf53547c57acff89",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "reference_eye_refine.py",
+    "sha256": "90e399f94abe42dee8c1d0d2075859fc699a6dfe7e55a52eae6cacbef3c3f585",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "networks.py",
+    "sha256": "c0ae22f448695e747fd02e033968d9783dfe7a6007f3d7c940f920284f06d891",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "pytorch_spl_loss.py",
+    "sha256": "df126ad440be93e3dcbc08c8d08f4f8e4b1d681fe1a3446e9cc1dd5336567908",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "reference_style_composite.py",
+    "sha256": "e8f5d7d7e53745979b0e187875e7a612962d8cd14fa228bb0b43c839d8df7a66",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "cosmetic_region_transfer.py",
+    "sha256": "78dc2967ac2e41ec4ee7923d2fb23972abc0598c1f3c7f1c54ff0a401b4b2fad",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "losses.py",
+    "sha256": "161d398f9efa136a6d487fdd510219807ab4432eef6cd821636a8ff75729dfe3",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "evaluate_compreface.py",
+    "sha256": "6fe0c24bca5242b0b49798c31252799817aebe54a86c1c7a0f88f460489da700",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "index.html",
+    "sha256": "6556c05d52f6aa90822d84ed8385834f4169cd3cc7e2e7211cf2f23a9a5a17d8",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "privacy_core.py",
+    "sha256": "07f6239b368ec4260795a89e9ab8d89b09c68b77bfcb57e805edd5b5646f425a",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "protect_image.py",
+    "sha256": "b02a4aaed25922acc5d4f93008f54bd113936cb500070371f6fd1091e61ce50d",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "start_app.sh",
+    "sha256": "487efc1e4b985280eb2bdc2bef26d36245f88f1a714f53a614c30937303167ae",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "dataset_makeup.py",
+    "sha256": "09d6d515223f5a5daca5489cc137b11e777aef78db9617f705ce40b0f53121c2",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "options.py",
+    "sha256": "54019a4c747f6d307e6291ca79f2a64a5c40dd4fdc007f240966f02f5a1ad9d4",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "app.py",
+    "sha256": "de68262728fa47f896855158e06df39137105b358f37aadefe389718b9884ab1",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/irse.py",
+    "sha256": "3c7889c35fe946e30a73ae958955974c8669b38eb5ee6a509feaeb58299be3e6",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/face_align_ffhq.py",
+    "sha256": "8be43eb9b05148981dd688df5b3cf2e48450f8aca77bc1dabd7d3d126301cce0",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/blendface/blendswap.py",
+    "sha256": "76589a1464ddcc7c15cfa3764c0d2f6059d93dc613d5615a8cfcdf8614063925",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/face_parsing/resnet.py",
+    "sha256": "e0e7340c464843e4878f9673f57fe40007d61057d0c4da6969110853018b1d26",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/face_parsing/model.py",
+    "sha256": "ed8f27926bd43a27f58acc4cf7ea48b7c180101e7c5d81ed4c2007d999257299",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/face_parsing/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/blendface/model/generator.py",
+    "sha256": "f5de8670e69a055f6bdea06d9f52a92fb9dc76f6ec1e35bfb925ad50c053bbb1",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/blendface/model/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/blendface/model/iresnet.py",
+    "sha256": "6177b5d258862b6f6dff95b7788b17e70a2f04ca1f2478585ba477489bfd69cf",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "vendor/blendface/model/encoder.py",
+    "sha256": "63d312d5c82f06b925dea49ea2818b800b42ec0c517736283a46a86b6901cc99",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "licenses/CompreFace.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "licenses/BlendFace.txt",
+    "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "licenses/makeup_priors.txt",
+    "sha256": "9e502ba75fd0fd30cea5497b438a4bc12f07f02bc932a7a6041fd6a18b8f46a0",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "licenses/SimSwap.txt",
+    "sha256": "01277c672ee3b6bb26fc87c0ff0cc2a64dfac97a90370c41123994b0b6f45e14",
+    "source": "2026-11-27 image handover snapshot"
+  },
+  {
+    "path": "licenses/SSAT_plus.txt",
+    "sha256": "9e502ba75fd0fd30cea5497b438a4bc12f07f02bc932a7a6041fd6a18b8f46a0",
+    "source": "2026-11-27 image handover snapshot"
+  }
+]

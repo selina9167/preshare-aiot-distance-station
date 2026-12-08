@@ -1,0 +1,6 @@
+test_id,scenario,status,observed,led,evidence,board,sdk,date,notes
+T1,Too close (<30 cm),pass,"NEAR, 16.2 cm, state OK -> NEAR",blue steady,Serial Monitor screenshot; demo video 0-3 s,AMB82 MINI,AmebaPro2 4.0.9-build20250805,2026-12-08,
+T2,Suitable (30-100 cm),pass,OK,green,demo video ~5-11 s,AMB82 MINI,AmebaPro2 4.0.9-build20250805,2026-12-08,cm value not legible in 480p video
+T3,Too far (>100 cm),pass,FAR,blue steady,demo video ~12-13 s,AMB82 MINI,AmebaPro2 4.0.9-build20250805,2026-12-08,cm value not legible in 480p video
+T4,No echo,pass,"ERROR, cm null, err no_echo",blue blinking,Serial Monitor screenshot during development (pins 10/9 gave no echo),AMB82 MINI,AmebaPro2 4.0.9-build20250805,2026-12-08,Unplug-Echo retake planned for final video
+DIAG,Pins 10/9 with polling read,fail,high_us=0 on every ping,none,hcsr04_probe Serial screenshot,AMB82 MINI,AmebaPro2 4.0.9-build20250805,2026-12-08,Fixed by GPIO 2/1 + pulseIn from the 1126 class example

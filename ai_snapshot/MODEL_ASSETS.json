@@ -1,0 +1,32 @@
+[
+  {
+    "path": "weights/blendswap.pth",
+    "bytes": 3062756920,
+    "sha256": "3b3715afb2b5ee55680f0f7be46f06c85ed663c5874967ab279e3e66ce0b106a"
+  },
+  {
+    "path": "weights/det_10g.onnx",
+    "bytes": 16923827,
+    "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+  },
+  {
+    "path": "weights/face_parsing_79999.pth",
+    "bytes": 53289463,
+    "sha256": "468e13ca13a9b43cc0881a9f99083a430e9c0a38abd935431d1c28ee94b26567"
+  },
+  {
+    "path": "weights/irse50.pth",
+    "bytes": 175367323,
+    "sha256": "a035c768259b98ab1ce0e646312f48b9e1e218197a0f80ac6765e88f8b6ddf28"
+  },
+  {
+    "path": "weights/shape_predictor_68_face_landmarks.dat",
+    "bytes": 99693937,
+    "sha256": "fbdc2cb80eb9aa7a758672cbfdda32ba6300efe9b6e6c7a299ff7e736b11b92f"
+  },
+  {
+    "path": "weights/ssatpp_00999.pth",
+    "bytes": 168126851,
+    "sha256": "8766ecb585ea509bcf117539edbb3e85410f42a5404b631daf9830139ca797d1"
+  }
+]

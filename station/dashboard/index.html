@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreShare 拍攝光線感測站</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e2dc;
+    --ok: #1f8a5b; --ok-bg: #e3f4ec; --warn: #c4472f; --warn-bg: #fbe9e4;
+    --err: #8a5a00; --err-bg: #fdf1d8; --idle: #77756f; --idle-bg: #eeede9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --card:#1f1f1d; --ink:#ecebe7; --muted:#9a988f; --line:#33322f;
+      --ok:#5cc999; --ok-bg:#163327; --warn:#f08a72; --warn-bg:#3a1f18; --err:#e6b250; --err-bg:#33270f;
+      --idle:#9a988f; --idle-bg:#2a2a27; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: .01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .conn { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--idle); display: inline-block; }
+  .dot.on { background: var(--ok); }
+  .demo-banner { margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: var(--err-bg); color: var(--err);
+    font-size: 13px; display: none; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 18px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 12px; text-transform: none; }
+  .state { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    background: var(--idle-bg); color: var(--idle); letter-spacing: .04em; }
+  .state.OK { background: var(--ok-bg); color: var(--ok); }
+  .state.DARK, .state.BRIGHT { background: var(--warn-bg); color: var(--warn); }
+  .state.ERROR, .state.STALE { background: var(--err-bg); color: var(--err); }
+  .lux { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 14px 0 2px; }
+  .lux small { font-size: 18px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .hint { color: var(--muted); font-size: 14px; min-height: 20px; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 12px; border-radius: 6px; margin: 22px 0 6px;
+    background: linear-gradient(to right, var(--warn-bg) 0 var(--a), var(--ok-bg) var(--a) var(--b), var(--warn-bg) var(--b) 100%); }
+  .marker { position: absolute; top: -5px; width: 4px; height: 22px; border-radius: 2px; background: var(--ink);
+    transform: translateX(-2px); transition: left .4s ease; display: none; }
+  .ticks { position: relative; height: 16px; font-size: 11px; color: var(--muted); }
+  .ticks span { position: absolute; transform: translateX(-50%); }
+  .gate { display: flex; gap: 14px; align-items: flex-start; }
+  .gate-icon { width: 42px; height: 42px; border-radius: 10px; flex: none; display: grid; place-items: center;
+    font-weight: 800; font-size: 20px; background: var(--idle-bg); color: var(--idle); }
+  .gate.pass .gate-icon { background: var(--ok-bg); color: var(--ok); }
+  .gate.block .gate-icon { background: var(--warn-bg); color: var(--warn); }
+  .gate-title { font-weight: 700; font-size: 17px; }
+  .gate-reason { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+  canvas { width: 100%; height: 220px; display: block; }
+  .full { grid-column: 1 / -1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  details { margin-top: 20px; font-size: 13px; color: var(--muted); }
+  details input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card);
+    color: var(--ink); width: 210px; }
+  details button { font: inherit; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); cursor: pointer; }
+  details label { display: inline-flex; gap: 6px; align-items: center; margin: 6px 14px 6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>PreShare 拍攝光線感測站</h1>
+      <div class="sub">AMB82 MINI + BH1750 · 第十二組 · 拍攝前照度檢查與 SSAT++ 送出閘門</div>
+    </div>
+    <div class="conn"><span class="dot" id="dot"></span><span id="connText">未連線</span></div>
+  </header>
+  <div class="demo-banner" id="demoBanner">示範模式：以下為瀏覽器產生的模擬資料，不是感測器量測值。</div>
+
+  <section class="grid">
+    <div class="card">
+      <h2>目前光線</h2>
+      <span class="state" id="state">等待資料</span>
+      <div class="lux" id="lux">--<small>lx</small></div>
+      <div class="hint" id="hint">等待感測站傳來第一筆讀值</div>
+      <div class="bar" id="bar"><div class="marker" id="marker"></div></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+
+    <div class="card">
+      <h2>送進 SSAT++ 前的檢查</h2>
+      <div class="gate" id="gate">
+        <div class="gate-icon" id="gateIcon">?</div>
+        <div>
+          <div class="gate-title" id="gateTitle">尚無資料</div>
+          <div class="gate-reason" id="gateReason">需要 10 秒內的有效讀值</div>
+        </div>
+      </div>
+      <div class="note">
+        規則與 station/light_gate.py 相同：狀態為 OK、來源為實際感測器、讀值在 10 秒內才放行。
+        門檻 200–2000 lx 為 Part 1 暫定值，照度合格不代表照片品質或隱私防護效果。
+      </div>
+      <h2 style="margin-top:18px">狀態變化</h2>
+      <table><thead><tr><th>時間</th><th>狀態</th><th>照度</th></tr></thead><tbody id="events"></tbody></table>
+    </div>
+
+    <div class="card full">
+      <h2>照度趨勢（最近 3 分鐘，對數刻度）</h2>
+      <canvas id="chart"></canvas>
+    </div>
+  </section>
+
+  <details>
+    <summary>連線設定</summary>
+    <div style="margin-top:8px">
+      <label>WebSocket URL <input id="cfgUrl"></label>
+      <label>Topic <input id="cfgTopic"></label>
+      <button id="cfgApply">重新連線</button>
+      <button id="cfgDemo">切換示範模式</button>
+    </div>
+    <p>瀏覽器只能用 MQTT over WebSocket；板子或 serial_bridge.py 用 TCP 1883 發布到同一個 broker 與 topic 即可。
+      也可用網址參數：?url=wss://broker.emqx.io:8084/mqtt&amp;topic=preshare12/light，或 ?demo=1。</p>
+  </details>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+(() => {
+  const DARK_BELOW = 200, BRIGHT_ABOVE = 2000, MAX_AGE_S = 10, WINDOW_S = 180;
+  const LOG_MIN = 1, LOG_MAX = 100000;
+  const params = new URLSearchParams(location.search);
+  let cfg = {
+    url: params.get('url') || 'wss://broker.emqx.io:8084/mqtt',
+    topic: params.get('topic') || 'preshare12/light',
+    demo: params.get('demo') === '1',
+  };
+  const $ = id => document.getElementById(id);
+  const history = [];     // {t, lux, st}
+  const events = [];
+  let last = null;        // {t, lux, st, src, err, seq}
+  let client = null, demoTimer = null;
+
+  const pos = lux => {
+    const v = Math.min(Math.max(lux, LOG_MIN), LOG_MAX);
+    return (Math.log10(v) - Math.log10(LOG_MIN)) / (Math.log10(LOG_MAX) - Math.log10(LOG_MIN)) * 100;
+  };
+  $('bar').style.setProperty('--a', pos(DARK_BELOW) + '%');
+  $('bar').style.setProperty('--b', pos(BRIGHT_ABOVE) + '%');
+  $('ticks').innerHTML = [1, 10, 100, 200, 2000, 10000, 100000]
+    .map(v => `<span style="left:${pos(v)}%">${v >= 1000 ? (v / 1000) + 'k' : v}</span>`).join('');
+
+  const HINTS = {
+    OK: '光線合格，可以拍攝來源照片',
+    DARK: '太暗（< 200 lx）：請補光或移到較亮處',
+    BRIGHT: '太亮（> 2000 lx）：請避開直射光或窗邊',
+    ERROR: '感測器讀取失敗：檢查 SDA / SCL / 3V3 / GND 接線',
+  };
+  const NAMES = { OK: 'OK', DARK: 'DARK', BRIGHT: 'BRIGHT', ERROR: 'ERROR', STALE: '離線' };
+
+  function onReading(d) {
+    if (!['OK', 'DARK', 'BRIGHT', 'ERROR'].includes(d.st)) return;
+    const now = Date.now() / 1000;
+    const lux = d.st === 'ERROR' || typeof d.lux !== 'number' ? null : d.lux;
+    if (!last || last.st !== d.st) {
+      events.unshift({ t: now, st: d.st, lux });
+      events.length = Math.min(events.length, 8);
+    }
+    last = { t: now, lux, st: d.st, src: d.src || 'sensor', err: d.err, seq: d.seq };
+    history.push({ t: now, lux, st: d.st });
+    while (history.length && history[0].t < now - WINDOW_S) history.shift();
+    render();
+  }
+
+  function gateDecision(now) {
+    if (!last) return { ok: false, title: '尚無資料', reason: '還沒有收到感測站讀值' };
+    const age = now - last.t;
+    if (age > MAX_AGE_S) return { ok: false, title: '暫停送出', reason: `讀值已過期（${age.toFixed(0)} 秒前）` };
+    if (last.src !== 'sensor') return { ok: false, title: '暫停送出', reason: `來源為 ${last.src}（測試值，不是量測值）` };
+    if (last.st !== 'OK') return { ok: false, title: '暫停送出', reason: `光線狀態 ${last.st}` };
+    return { ok: true, title: '可送進 SSAT++', reason: `目前 ${last.lux.toFixed(1)} lx，在 200–2000 lx 內` };
+  }
+
+  function render() {
+    const now = Date.now() / 1000;
+    const stale = last && now - last.t > MAX_AGE_S;
+    const st = !last ? null : stale ? 'STALE' : last.st;
+    const stEl = $('state');
+    stEl.className = 'state ' + (st || '');
+    stEl.textContent = st ? NAMES[st] : '等待資料';
+    $('lux').innerHTML = (last && last.lux != null && !stale ? last.lux.toFixed(1) : '--') + '<small>lx</small>';
+    $('hint').textContent = !last ? '等待感測站傳來第一筆讀值'
+      : stale ? `超過 ${MAX_AGE_S} 秒沒有新讀值，請確認板子與網路` : HINTS[last.st] + (last.err ? `（${last.err}）` : '');
+    const m = $('marker');
+    if (last && last.lux != null && !stale) { m.style.display = 'block'; m.style.left = pos(last.lux) + '%'; }
+    else m.style.display = 'none';
+    $('meta').textContent = last ? `seq ${last.seq ?? '-'} · 來源 ${last.src} · ${Math.max(0, now - last.t).toFixed(0)} 秒前更新` : '';
+
+    const g = gateDecision(now);
+    $('gate').className = 'gate ' + (last ? (g.ok ? 'pass' : 'block') : '');
+    $('gateIcon').textContent = last ? (g.ok ? '✓' : '✕') : '?';
+    $('gateTitle').textContent = g.title;
+    $('gateReason').textContent = g.reason;
+
+    $('events').innerHTML = events.map(e =>
+      `<tr><td>${new Date(e.t * 1000).toLocaleTimeString()}</td><td>${NAMES[e.st]}</td>` +
+      `<td>${e.lux == null ? '--' : e.lux.toFixed(1) + ' lx'}</td></tr>`).join('');
+    drawChart(now);
+  }
+
+  function drawChart(now) {
+    const c = $('chart'), dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const css = getComputedStyle(document.documentElement);
+    const col = n => css.getPropertyValue(n).trim();
+    const L = 44, R = 8, T = 8, B = 22, pw = w - L - R, ph = h - T - B;
+    const y = lux => T + ph - pos(lux) / 100 * ph;
+    const x = t => L + (t - (now - WINDOW_S)) / WINDOW_S * pw;
+    ctx.fillStyle = col('--ok-bg');
+    ctx.fillRect(L, y(BRIGHT_ABOVE), pw, y(DARK_BELOW) - y(BRIGHT_ABOVE));
+    ctx.font = '11px system-ui'; ctx.fillStyle = col('--muted'); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = col('--line'); ctx.lineWidth = 1;
+    for (const v of [1, 10, 100, 1000, 10000, 100000]) {
+      ctx.beginPath(); ctx.moveTo(L, y(v)); ctx.lineTo(L + pw, y(v)); ctx.stroke();
+      ctx.fillText(v >= 1000 ? (v / 1000) + 'k' : String(v), L - 6, y(v));
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let s = 0; s <= WINDOW_S; s += 60) {
+      ctx.textAlign = s === 0 ? 'right' : s === WINDOW_S ? 'left' : 'center';
+      ctx.fillText(s === 0 ? '現在' : `-${s / 60} 分`, x(now - s), T + ph + 6);
+    }
+    ctx.strokeStyle = col('--ink'); ctx.lineWidth = 1.8; ctx.beginPath();
+    let pen = false;
+    for (const p of history) {
+      if (p.lux == null) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(x(p.t), y(p.lux)); pen = true; } else ctx.lineTo(x(p.t), y(p.lux));
+    }
+    ctx.stroke();
+    ctx.fillStyle = col('--err');
+    for (const p of history) if (p.lux == null) ctx.fillRect(x(p.t) - 1, T, 2, ph);
+  }
+
+  function connect() {
+    if (client) { client.end(true); client = null; }
+    clearInterval(demoTimer); demoTimer = null;
+    $('demoBanner').style.display = cfg.demo ? 'block' : 'none';
+    if (cfg.demo) { setConn(true, '示範模式'); startDemo(); return; }
+    if (!window.mqtt) { setConn(false, '無法載入 mqtt.js'); return; }
+    setConn(false, '連線中…');
+    client = mqtt.connect(cfg.url, { clientId: 'preshare-dash-' + Math.random().toString(16).slice(2, 8),
+      reconnectPeriod: 3000, connectTimeout: 8000 });
+    client.on('connect', () => { setConn(true, `已連線 · ${cfg.topic}`); client.subscribe(cfg.topic); });
+    client.on('reconnect', () => setConn(false, '重新連線中…'));
+    client.on('offline', () => setConn(false, '離線'));
+    client.on('error', e => setConn(false, '錯誤：' + e.message));
+    client.on('message', (_t, payload, packet) => {
+      if (packet.retain) return;
+      try { onReading(JSON.parse(payload.toString())); } catch (_) { /* 忽略非 JSON */ }
+    });
+  }
+
+  function setConn(on, text) { $('dot').className = 'dot' + (on ? ' on' : ''); $('connText').textContent = text; }
+
+  function startDemo() {
+    let seq = 0; const t0 = Date.now() / 1000;
+    demoTimer = setInterval(() => {
+      seq++; const t = Date.now() / 1000 - t0;
+      if (seq % 45 === 0) return onReading({ seq, st: 'ERROR', lux: null, err: 'i2c_nack', src: 'sim' });
+      const lux = Math.max(1, 900 + 1400 * Math.sin(t / 8) + (Math.random() - .5) * 80);
+      const st = lux < DARK_BELOW ? 'DARK' : lux > BRIGHT_ABOVE ? 'BRIGHT' : 'OK';
+      onReading({ seq, st, lux: Math.round(lux * 10) / 10, src: 'sim' });
+    }, 1000);
+  }
+
+  $('cfgUrl').value = cfg.url; $('cfgTopic').value = cfg.topic;
+  $('cfgApply').onclick = () => { cfg.url = $('cfgUrl').value.trim(); cfg.topic = $('cfgTopic').value.trim(); cfg.demo = false;
+    history.length = 0; events.length = 0; last = null; connect(); render(); };
+  $('cfgDemo').onclick = () => { cfg.demo = !cfg.demo; history.length = 0; events.length = 0; last = null; connect(); render(); };
+  window.addEventListener('resize', render);
+  setInterval(render, 1000);
+  connect(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+item,quantity,status,notes
+Ameba Pro Mini / AMB82 MINI,1,planned,Confirm actual board and pinout
+BH1750 module,1,planned,Verify module power and I2C pullups at3.3V
+Green LED,1,planned,Series resistor required
+Red LED,1,planned,Series resistor required
+220ohm resistor,2,planned,One per LED
+Breadboard,1,planned,Not a completed wiring record
+Jumper wires,1set,planned,Include common ground
+USB data cable,1,planned,Board power and serial connection

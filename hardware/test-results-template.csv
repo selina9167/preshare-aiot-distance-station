@@ -1,0 +1,8 @@
+test_id,scenario,status,measured_lux,i2c_address,led,board,firmware_version,evidence,notes
+H01,I2C scan,not_run,,,,,,,No hardware connected yet
+H02,DARK,not_run,,,,,,,Do not fill expected values as measurements
+H03,OK,not_run,,,,,,,Do not fill expected values as measurements
+H04,BRIGHT,not_run,,,,,,,Do not fill expected values as measurements
+H05,Read error,not_run,,,,,,,Do not report old reading or zero as a successful measurement
+H06,Boundary logic,not_run,,,,,,,Separate software injection from physical measurement
+H07,Recovery,not_run,,,,,,,Record fresh timestamp after reconnection

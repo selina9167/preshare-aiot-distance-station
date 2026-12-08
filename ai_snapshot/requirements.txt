@@ -1,0 +1,10 @@
+# Install torch/torchvision separately for your CUDA or CPU platform (README).
+numpy==1.26.4
+opencv-python==4.8.1.78
+Pillow>=10,<13
+requests>=2.31,<3
+dlib==19.24.2
+insightface==0.7.3
+onnxruntime==1.20.1
+scikit-image==0.25.2
+tqdm>=4.66,<5
